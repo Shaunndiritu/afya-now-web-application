@@ -8,17 +8,50 @@ const Login = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    
-    const response = await fetch("http://localhost:5000/api/login", { 
+
+    const response = await fetch("http://localhost:5000/api/auth/login", { 
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
     });
 
     const data = await response.json();
+    
     if (response.ok) {
       alert("Login Successful!");
-      navigate("/dashboard"); // Redirect to dashboard
+      localStorage.setItem("token", data.token);
+
+      // **Fetch User Info**
+      const userResponse = await fetch("http://localhost:5000/api/auth/me", {
+        method: "GET",
+        headers: { "Authorization": `Bearer ${data.token}` },
+      });
+
+      const userData = await userResponse.json();
+      if (userResponse.ok) {
+        localStorage.setItem("userName", userData.name); // ✅ Store user name
+
+        const role = userData.role;
+
+        if (role === "doctor") {
+          // **Check if doctor is registered in the doctors table**
+          const doctorResponse = await fetch("http://localhost:5000/api/doctors/me", {
+            method: "GET",
+            headers: { "Authorization": `Bearer ${data.token}` },
+          });
+
+          const doctorData = await doctorResponse.json();
+          if (doctorResponse.ok && doctorData.id) {
+            navigate("/doctor-portal");  // ✅ If doctor profile exists, go to Doctor Portal
+          } else {
+            navigate("/register-doctor"); // ✅ If doctor profile doesn't exist, go to registration
+          }
+        } else {
+          navigate("/"); // ✅ Patients/Admins go to Home
+        }
+      } else {
+        alert("Error fetching user data");
+      }
     } else {
       alert(data.message || "Login failed");
     }
@@ -53,3 +86,4 @@ const Login = () => {
 };
 
 export default Login;
+

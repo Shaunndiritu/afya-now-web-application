@@ -1,10 +1,26 @@
+/* App.css */
+
+/* Remove constraints on #root to make it full-screen */
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  width: 100vw; /* Full viewport width */
+  height: 100vh; /* Full viewport height */
+  margin: 0; /* Remove margin */
+  padding: 0; /* Remove padding */
+  text-align: left; /* Adjust text alignment if needed */
+  overflow-y: auto;
 }
 
+/* Optional: Ensure body and html take full height and width */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible !important;
+  /*overflow: auto; /* Prevent scrolling */
+}
+
+/* Logo styles (unchanged) */
 .logo {
   height: 6em;
   padding: 1.5em;
@@ -18,6 +34,7 @@
   filter: drop-shadow(0 0 2em #61dafbaa);
 }
 
+/* Logo spin animation (unchanged) */
 @keyframes logo-spin {
   from {
     transform: rotate(0deg);
@@ -33,10 +50,12 @@
   }
 }
 
+/* Card styles (unchanged) */
 .card {
   padding: 2em;
 }
 
+/* Read the docs styles (unchanged) */
 .read-the-docs {
   color: #888;
 }
