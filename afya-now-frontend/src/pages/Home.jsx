@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const HomePage = () => {
   const [showDropdown, setShowDropdown] = useState(false);
   const [userName, setUserName] = useState(null);
+  const [showOptions, setShowOptions] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -14,7 +16,7 @@ const HomePage = () => {
           const response = await fetch("http://localhost:5000/api/auth/me", {
             method: "GET",
             headers: {
-              "Authorization": `Bearer ${token}`,
+              Authorization: `Bearer ${token}`,
             },
           });
 
@@ -31,6 +33,15 @@ const HomePage = () => {
 
     fetchUser();
   }, []);
+
+  const handleBottomButton = () => {
+    if (!userName) {
+      alert("Please login/register to continue.");
+      setShowOptions(false);
+    } else {
+      setShowOptions(!showOptions);
+    }
+  };
 
   return (
     <div className="h-screen w-full flex flex-col font-sans">
@@ -94,12 +105,46 @@ const HomePage = () => {
           <p className="text-xl text-gray-600 mt-6">
             Book appointments, consult doctors, and access healthcare services from anywhere.
           </p>
-          <Link to="/predictor">
-            <button className="mt-8 bg-teal-600 text-white px-10 py-4 rounded-full hover:bg-teal-700 transition duration-300 shadow-xl">
-              Get Started
-            </button>
-          </Link>
+          
+          {/* 🔽 NEW Get Started Action Button */}
+          <button
+            className="mt-8 bg-teal-600 text-white px-10 py-4 rounded-full hover:bg-teal-700 transition duration-300 shadow-xl"
+            onClick={handleBottomButton}
+          >
+            Get Started
+          </button>
+
+          {/* ✅ Show 4 options only if logged in */}
+          {userName && showOptions && (
+            <div className="mt-6 flex flex-col space-y-3 w-64">
+              <button
+                className="bg-white text-teal-600 border border-teal-600 px-6 py-2 rounded-lg hover:bg-teal-50"
+                onClick={() => navigate("/predictor")}
+              >
+                Symptom Predictor
+              </button>
+              <button
+                className="bg-white text-teal-600 border border-teal-600 px-6 py-2 rounded-lg hover:bg-teal-50"
+                onClick={() => navigate("/book-lab")}
+              >
+                Book Lab Test
+              </button>
+              <button
+                className="bg-white text-teal-600 border border-teal-600 px-6 py-2 rounded-lg hover:bg-teal-50"
+                onClick={() => navigate("/patient-appointments")}
+              >
+                Book Appointment
+              </button>
+              <button
+                className="bg-white text-teal-600 border border-teal-600 px-6 py-2 rounded-lg hover:bg-teal-50"
+                onClick={() => navigate("/book-medicine")}
+              >
+                Book Medicine
+              </button>
+            </div>
+          )}
         </div>
+
         {/* Right Content */}
         <div className="w-1/2 flex justify-center">
           <img src="/path/to/hero-image.png" alt="Healthcare" className="w-3/4 rounded-lg shadow-lg" />
@@ -110,4 +155,7 @@ const HomePage = () => {
 };
 
 export default HomePage;
+
+
+
 

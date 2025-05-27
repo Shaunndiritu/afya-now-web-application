@@ -36,7 +36,7 @@ exports.getAllLabOrders = async (req, res) => {
 
     const orders = await LabOrder.findAll({
       include: [
-        { model: LabTest, attributes: ["testName", "description", "price"] },
+        { model: LabTest, attributes: ["testName", "description", "price", "hospitalName", "branchName"] },
         { model: User, attributes: ["name", "email"] },
       ],
     });
@@ -110,4 +110,26 @@ exports.completeLabOrder = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
+
+// Get lab orders for the logged-in patient
+exports.getMyLabOrders = async (req, res) => {
+  try {
+    if (req.user.role !== "patient") {
+      return res.status(403).json({ error: "Only patients can view their lab orders" });
+    }
+
+    const orders = await LabOrder.findAll({
+      where: { userId: req.user.id },
+      attributes: ["id", "status", "testDate", "testTime", "declineReason"],
+      include: [
+        { model: LabTest, attributes: ["testName", "description", "price", "hospitalName", "branchName"] }
+      ],
+    });
+
+    res.status(200).json(orders);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
 

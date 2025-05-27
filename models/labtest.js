@@ -19,6 +19,14 @@ const LabTest = sequelize.define("LabTest", {
     type: DataTypes.FLOAT,
     allowNull: false,
   },
+  hospitalName: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
+  branchName: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
 });
 
 module.exports = LabTest;

@@ -1,5 +1,8 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/db");
+//const Appointment = require("./appointment"); // Import Appointment model
+
+
 
 const Doctor = sequelize.define("Doctor", {
   id: {
@@ -20,11 +23,26 @@ const Doctor = sequelize.define("Doctor", {
     allowNull: false,
   },
   userId: {
-    type: DataTypes.INTEGER,
+    type: DataTypes.STRING,
     allowNull: false,
     unique: true, // One doctor profile per user
   },
+  hospitalName: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
+  branchName: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },
+  contactInfo: {
+    type: DataTypes.STRING,
+    allowNull: false,
+  },  
 });
+
+//Doctor.hasMany(Appointment, { foreignKey: "doctorId" }); 
+
 
 module.exports = Doctor;
 

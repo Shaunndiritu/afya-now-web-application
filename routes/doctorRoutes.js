@@ -15,6 +15,9 @@ router.post(
     check("name", "Name is required").not().isEmpty(),
     check("specialty", "Specialty is required").not().isEmpty(),
     check("availability", "Availability is required").not().isEmpty(),
+    check("hospitalName", "Hospital Name is required").not().isEmpty(),
+    check("branchName", "Branch Name is required").not().isEmpty(),
+    check("contactInfo", "Contact Info is required").not().isEmpty(),
   ],
   async (req, res) => {
     const errors = validationResult(req);
@@ -24,7 +27,7 @@ router.post(
 
     try {
       const userId = req.user.id; // Extract userId from JWT
-      const { name, specialty, availability } = req.body;
+      const { name, specialty, availability, hospitalName, branchName, contactInfo } = req.body;
 
       //  Ensure user is a doctor
       const user = await User.findOne({ where: { id: userId, role: "doctor" } });
@@ -39,7 +42,7 @@ router.post(
       }
 
       //  Create Doctor Profile
-      doctor = await Doctor.create({ name, specialty, availability, userId });
+      doctor = await Doctor.create({ name, specialty, availability, userId, hospitalName, branchName, contactInfo });
 
       res.status(201).json({ msg: "Doctor profile registered successfully", doctor });
     } catch (err) {
@@ -96,7 +99,7 @@ router.get("/me", authMiddleware, async (req, res) => {
   try {
     const doctor = await Doctor.findOne({
       where: { userId: req.user.id }, // Find doctor by userId from token
-      attributes: ["id", "name", "specialty", "availability", "userId"],
+      attributes: ["id", "name", "specialty", "availability", "userId", "hospitalName", "branchName", "contactInfo"],
     });
 
     if (!doctor) {

@@ -40,12 +40,21 @@ const bookAppointment = async (req, res) => {
 //  Get All Appointments for Logged-in Patient
 const getAppointments = async (req, res) => {
   try {
-    console.log(" Fetching appointments for user:", req.user.id);
+    console.log("Fetching appointments for user:", req.user.id);
 
     const patientId = req.user.id;
 
-    // Fetch user's appointments
-    const appointments = await Appointment.findAll({ where: { patientId } });
+    // Fetch user's appointments and include doctor name
+    const appointments = await Appointment.findAll({
+      where: { patientId },
+      include: [
+        {
+          model: Doctor,
+          as: "doctor",
+          attributes: ["name", "specialty", "availability", "hospitalName", "branchName", "contactInfo"],
+        },
+      ],
+    });
 
     if (appointments.length === 0) {
       return res.status(404).json({ message: "No appointments found" });
@@ -53,7 +62,7 @@ const getAppointments = async (req, res) => {
 
     res.json(appointments);
   } catch (error) {
-    console.error(" Error fetching appointments:", error);
+    console.error("Error fetching appointments:", error);
     res.status(500).json({ message: "Server Error: Unable to fetch appointments", error: error.message });
   }
 };

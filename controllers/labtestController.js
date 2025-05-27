@@ -6,8 +6,8 @@ exports.createLabTest = async (req, res) => {
       return res.status(403).json({ error: "Access denied" });
     }
 
-    const { testName, description, price } = req.body;
-    const newTest = await LabTest.create({ testName, description, price });
+    const { testName, description, price, hospitalName, branchName } = req.body;
+    const newTest = await LabTest.create({ testName, description, price, hospitalName, branchName });
 
     res.status(201).json(newTest);
   } catch (error) {

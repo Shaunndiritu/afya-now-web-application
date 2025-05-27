@@ -5,6 +5,10 @@ const RegisterDoctor = () => {
   const [name, setName] = useState("");
   const [specialty, setSpecialty] = useState("");
   const [availability, setAvailability] = useState("");
+  const [hospitalName, setHospitalName] = useState("");
+  const [branchName, setBranchName] = useState("");
+  const [contactInfo, setContactInfo] = useState("");
+
   const navigate = useNavigate();
 
   const handleDoctorRegistration = async (e) => {
@@ -18,7 +22,7 @@ const RegisterDoctor = () => {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ name, specialty, availability }),
+      body: JSON.stringify({ name, specialty, availability, hospitalName, branchName, contactInfo }),
     });
 
     const data = await response.json();
@@ -49,6 +53,30 @@ const RegisterDoctor = () => {
           placeholder="Specialty"
           value={specialty}
           onChange={(e) => setSpecialty(e.target.value)}
+          className="w-full p-3 mb-4 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+          required
+        />
+        <input
+          type="text"
+          placeholder="Hospital Name"
+          value={hospitalName}
+          onChange={(e) => setHospitalName(e.target.value)}
+          className="w-full p-3 mb-4 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+          required
+        />
+        <input
+          type="text"
+          placeholder="Branch Name"
+          value={branchName}
+          onChange={(e) => setBranchName(e.target.value)}
+          className="w-full p-3 mb-4 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
+          required
+        />
+        <input
+          type="text"
+          placeholder="contact info (phone/email)"
+          value={contactInfo}
+          onChange={(e) => setContactInfo(e.target.value)}
           className="w-full p-3 mb-4 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
           required
         />

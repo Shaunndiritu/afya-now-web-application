@@ -5,7 +5,7 @@ const User = require("../models/User");
 // **Register a Doctor**
 exports.registerDoctor = async (req, res) => {
     try {
-        const { name, specialty, availability } = req.body;
+        const { name, specialty, availability, hospitalName, branchName, contactInfo} = req.body;
 
         // Ensure the user exists and is a doctor
         const user = await User.findByPk(req.user.id);
@@ -24,7 +24,10 @@ exports.registerDoctor = async (req, res) => {
             userId: req.user.id,
             name,
             specialty,
-            availability
+            availability,
+            hospitalName,
+            branchName,
+            contactInfo,
         });
 
         res.status(201).json({ msg: "Doctor registered successfully", doctor });
@@ -74,7 +77,7 @@ exports.getDoctorProfile = async (req, res) => {
     try {
         const doctor = await Doctor.findOne({
             where: { userId: req.user.id },
-            attributes: ["id", "name", "specialty", "availability", "userId"],
+            attributes: ["id", "name", "specialty", "availability", "userId", "hospitalName", "branchName", "contactInfo"],
         });
 
         if (!doctor) {
@@ -91,7 +94,7 @@ exports.getDoctorProfile = async (req, res) => {
 // **Search Doctors by Name, Specialty, or Availability**
 exports.searchDoctors = async (req, res) => {
     try {
-        const { name, specialty, available } = req.query;
+        const { name, specialty, available, hospitalName, branchName, contactInfo } = req.query;
         let whereClause = {};
 
         if (name) whereClause.name = { [Op.like]: `%${name}%` };

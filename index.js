@@ -22,6 +22,8 @@ require("./models/doctor");
 require("./models/appointment");
 require("./models/labtest");   //  Lab tests
 require("./models/laborder");  //  Lab orders
+require("./models/associations");
+
 
 // Use Routes
 app.use("/api/auth", authRoutes);
