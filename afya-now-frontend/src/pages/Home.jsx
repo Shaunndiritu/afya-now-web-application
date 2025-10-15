@@ -87,10 +87,10 @@ const HomePage = () => {
                   Logout
                 </button>
               ) : (
-                <>
+                <div className="flex flex-col space-y-3 w-64">
                   <Link to="/login" className="block px-4 py-3 text-gray-700 hover:bg-gray-200 transition duration-300 rounded-md">Login</Link>
                   <Link to="/register" className="block px-4 py-3 text-gray-700 hover:bg-gray-200 transition duration-300 rounded-md">Register</Link>
-                </>
+                </div>
               )}
             </div>
           )}
@@ -106,56 +106,65 @@ const HomePage = () => {
             Book appointments, consult doctors, and access healthcare services from anywhere.
           </p>
           
-          {/* 🔽 NEW Get Started Action Button */}
+          {/* NEW Get Started Action Button */}
           <button
             className="mt-8 bg-teal-600 text-white px-10 py-4 rounded-full hover:bg-teal-700 transition duration-300 shadow-xl"
             onClick={handleBottomButton}
           >
-            Get Started
+            Our Services
           </button>
 
           {/* ✅ Show 4 options only if logged in */}
           {userName && showOptions && (
             <div className="mt-6 flex flex-col space-y-3 w-64">
               <button
-                className="bg-white text-teal-600 border border-teal-600 px-6 py-2 rounded-lg hover:bg-teal-50"
+                className="flex items-center bg-white text-teal-600 border border-teal-600 px-5 py-3 rounded-lg hover:bg-teal-50"
                 onClick={() => navigate("/predictor")}
               >
-                Symptom Predictor
+                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                <span>Symptom Predictor</span>
               </button>
               <button
-                className="bg-white text-teal-600 border border-teal-600 px-6 py-2 rounded-lg hover:bg-teal-50"
+                className="flex items-center bg-white text-teal-600 border border-teal-600 px-5 py-3 rounded-lg hover:bg-teal-50"
                 onClick={() => navigate("/book-lab")}
               >
-                Book Lab Test
+                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                </svg>
+                <span>Book Lab Test</span>
               </button>
               <button
-                className="bg-white text-teal-600 border border-teal-600 px-6 py-2 rounded-lg hover:bg-teal-50"
+                className="flex items-center bg-white text-teal-600 border border-teal-600 px-5 py-3 rounded-lg hover:bg-teal-50"
                 onClick={() => navigate("/patient-appointments")}
               >
-                Book Appointment
+                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <span>Book Appointment</span>
               </button>
+
               <button
-                className="bg-white text-teal-600 border border-teal-600 px-6 py-2 rounded-lg hover:bg-teal-50"
-                onClick={() => navigate("/book-medicine")}
+                className="flex items-center bg-white text-teal-600 border border-teal-600 px-5 py-3 rounded-lg hover:bg-teal-50"
+                onClick={() => navigate("/medicines")}
               >
-                Book Medicine
+                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+                <span>Book Medicine</span>
               </button>
             </div>
           )}
         </div>
 
         {/* Right Content */}
-        <div className="w-1/2 flex justify-center">
+  {  /*    <div className="w-1/2 flex justify-center">
           <img src="/path/to/hero-image.png" alt="Healthcare" className="w-3/4 rounded-lg shadow-lg" />
-        </div>
+        </div>  */}
       </div>
     </div>
   );
 };
 
 export default HomePage;
-
-
-
-

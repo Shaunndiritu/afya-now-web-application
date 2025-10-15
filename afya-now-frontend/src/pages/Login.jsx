@@ -46,7 +46,7 @@ const Login = () => {
             navigate("/register-doctor");
           }
         } else if (role === "admin") {
-          navigate("/admin-dashboard");
+          navigate("/admin-choose-dashboard");
         } else {
           navigate("/");
         }

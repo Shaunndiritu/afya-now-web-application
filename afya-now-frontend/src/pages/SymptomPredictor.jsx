@@ -64,18 +64,14 @@ const SymptomPredictor = () => {
   const closeModal = () => setActiveModal(null);
 
   const renderModal = (title, content) => (
-    <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">
-      <div className="bg-white rounded-lg shadow-lg w-96">
+    <div className="fixed inset-0 flex items-center justify-center bg-gradient-to-r from-black via-gray-800 to-black bg-opacity-70 z-50">
+      <div className="bg-gray-100 rounded-lg shadow-2xl w-96">
         <div className="flex justify-between items-center bg-gray-900 text-white px-4 py-2 rounded-t-lg">
           <h3 className="text-lg font-semibold">{title}</h3>
           <button onClick={closeModal} className="text-white text-xl">&times;</button>
         </div>
-        <div className="p-4 max-h-[300px] overflow-y-auto">
-          {Array.isArray(content) ? (
-            <ul className="list-disc ml-5 space-y-1">{content.map((item, index) => <li key={index}>{item}</li>)}</ul>
-          ) : (
-            <p>{content}</p>
-          )}
+        <div className="p-4 text-gray-800">
+          {content}
         </div>
       </div>
     </div>
@@ -87,7 +83,7 @@ const SymptomPredictor = () => {
       <input
         type="text"
         className="p-2 border border-gray-300 rounded-lg w-96 mb-3"
-        placeholder="Enter symptoms (e.g., fever, cough, headache)"
+        placeholder="Enter symptoms (e.g., itching,skin_rash,nodal_skin_eruptions)"
         value={symptoms}
         onChange={(e) => setSymptoms(e.target.value)}
       />
@@ -124,6 +120,3 @@ const SymptomPredictor = () => {
 };
 
 export default SymptomPredictor;
-
-
-

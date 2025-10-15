@@ -92,7 +92,7 @@ router.post(
   }
 );
 
-// ✅ **Get Logged-in User**
+//  **Get Logged-in User**
 router.get("/me", authMiddleware, async (req, res) => {
   try {
     const user = await User.findByPk(req.user.id, {

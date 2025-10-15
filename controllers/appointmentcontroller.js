@@ -67,7 +67,7 @@ const getAppointments = async (req, res) => {
   }
 };
 
-//  Get All Appointments for Logged-in Doctor (Now Includes Patient Name)
+//  Get All Appointments for Logged-in Doctor 
 const getDoctorAppointments = async (req, res) => {
   try {
     console.log("Fetching appointments for doctor userId:", req.user.id);

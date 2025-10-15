@@ -13,8 +13,10 @@ app.use(express.json());
 const authRoutes = require("./routes/authRoutes");
 const doctorRoutes = require("./routes/doctorRoutes");
 const appointmentRoutes = require("./routes/appointmentRoutes");
-const labtestRoutes = require("./routes/labtestRoutes");   //  New: Lab tests
-const laborderRoutes = require("./routes/laborderRoutes"); //  New: Lab orders
+const labtestRoutes = require("./routes/labtestRoutes");   //   Lab tests
+const laborderRoutes = require("./routes/laborderRoutes"); //   Lab orders
+const medicineRoutes = require("./routes/medicineRoutes"); //   Medicines
+const medicineOrderRoutes = require("./routes/medicineOrderRoutes"); //   Medicine orders
 
 // Import Models (to sync all tables)
 require("./models/user");
@@ -22,7 +24,10 @@ require("./models/doctor");
 require("./models/appointment");
 require("./models/labtest");   //  Lab tests
 require("./models/laborder");  //  Lab orders
-require("./models/associations");
+require("./models/associations"); //relationship between doctor and appointment
+require("./models/medicine");
+require("./models/medicineOrder");
+require("./models/medicineOrderItem");
 
 
 // Use Routes
@@ -31,6 +36,8 @@ app.use("/api/doctors", doctorRoutes);
 app.use("/api/appointments", appointmentRoutes);
 app.use("/api/lab-tests", labtestRoutes);    //  Lab tests
 app.use("/api/lab-orders", laborderRoutes);  //  Lab orders
+app.use("/api/medicines", medicineRoutes);
+app.use("/api/medicine-orders", medicineOrderRoutes);
 
 // Sync Database
 sequelize.sync({ alter: true })

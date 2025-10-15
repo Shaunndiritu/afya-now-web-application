@@ -51,6 +51,7 @@ const Register = () => {
           className="w-full p-3 mb-4 border rounded-md focus:outline-none focus:ring-2 focus:ring-green-400">
           <option value="patient">Patient</option>
           <option value="doctor">Doctor</option>
+          <option value="admin">Admin</option>
         </select>
 
         <button type="submit" className="w-full bg-green-500 text-white py-2 rounded-md hover:bg-green-600 transition">
